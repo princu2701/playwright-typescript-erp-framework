@@ -2,6 +2,9 @@ import { test } from '../../src/fixtures/test-fixtures';
 import { users } from '../../src/data/users';
 
 test.describe('Login', () => {
+  // Login specs must start unauthenticated, ignoring the saved session.
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   test('standard user can log in and sees the product list', async ({ loginPage, inventoryPage }) => {
     await loginPage.goto();
     await loginPage.login(users.standard.username, users.standard.password);
