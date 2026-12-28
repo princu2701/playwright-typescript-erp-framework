@@ -3,7 +3,6 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
-import { users } from '../data/users';
 
 type Fixtures = {
   loginPage: LoginPage;
@@ -19,9 +18,9 @@ export const test = base.extend<Fixtures>({
   inventoryPage: async ({ page }, use) => use(new InventoryPage(page)),
   cartPage: async ({ page }, use) => use(new CartPage(page)),
   checkoutPage: async ({ page }, use) => use(new CheckoutPage(page)),
-  loggedInInventory: async ({ page, loginPage, inventoryPage }, use) => {
-    await loginPage.goto();
-    await loginPage.login(users.standard.username, users.standard.password);
+  loggedInInventory: async ({ page, inventoryPage }, use) => {
+    // Session comes from auth.setup.ts storageState — no UI login per test.
+    await page.goto('/inventory.html');
     await inventoryPage.expectLoaded();
     await use(inventoryPage);
   },
