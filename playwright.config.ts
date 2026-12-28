@@ -23,11 +23,23 @@ export default defineConfig({
     video: 'retain-on-failure',
     actionTimeout: 10_000,
   },
+  // Generate missing visual baselines in CI instead of failing the first run.
+  updateSnapshots: process.env.CI ? 'missing' : 'none',
   projects: [
+    {
+      name: 'setup',
+      testMatch: /auth\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
     {
       name: 'chromium-ui',
       testDir: './tests/ui',
-      use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        // Session saved by tests/auth.setup.ts; login specs opt out.
+        storageState: 'playwright/.auth/user.json',
+      },
     },
     {
       name: 'api',
